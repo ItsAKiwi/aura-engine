@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Aura Engine — Workflow Map</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg-page: #0B0C15;
+    --bg-card: #13141F;
+    --bg-card-hover: #1a1b2e;
+    --accent-blue: #4C6EF5;
+    --accent-violet: #7E3AF2;
+    --text-primary: #ffffff;
+    --text-muted: #8F90A6;
+    --text-dim: #4a4b5e;
+    --border: rgba(126, 58, 242, 0.15);
+    --glow-blue: rgba(76, 110, 245, 0.15);
+    --glow-violet: rgba(126, 58, 242, 0.15);
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--bg-page);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg-card); }
+  ::-webkit-scrollbar-thumb { background: var(--accent-violet); border-radius: 3px; }
+
+  /* Layout */
+  .container { max-width: 1200px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 64px;
+    position: relative;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -32px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent-violet), var(--accent-blue), transparent);
+  }
+  .header h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--accent-violet), var(--accent-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+  .header p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    font-weight: 400;
+  }
+  .header .badge {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 6px 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    color: var(--accent-blue);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* Navigation */
+  .nav {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+  }
+  .nav-btn {
+    padding: 10px 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-family: inherit;
+  }
+  .nav-btn:hover {
+    background: var(--bg-card-hover);
+    color: var(--text-primary);
+    border-color: rgba(139, 92, 246, 0.3);
+  }
+  .nav-btn.active {
+    background: linear-gradient(135deg, rgba(126, 58, 242, 0.2), rgba(76, 110, 245, 0.1));
+    color: var(--text-primary);
+    border-color: var(--accent-violet);
+    box-shadow: 0 0 20px var(--glow-violet);
+  }
+
+  /* Sections */
+  .section { display: none; animation: fadeIn 0.4s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Section Title */
+  .section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title .icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .section-title .icon.violet { background: rgba(139, 92, 246, 0.15); }
+  .section-title .icon.blue { background: rgba(0, 209, 255, 0.15); }
+  .section-title .icon.green { background: rgba(16, 185, 129, 0.15); }
+  .section-title .icon.pink { background: rgba(236, 72, 153, 0.15); }
+  .section-title .icon.orange { background: rgba(245, 158, 11, 0.15); }
+
+  /* Cards */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .card:hover {
+    background: var(--bg-card-hover);
+    border-color: rgba(139, 92, 246, 0.25);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+  .card h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .card p, .card li {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+  .card ul { list-style: none; padding: 0; }
+  .card li {
+    padding: 6px 0;
+    padding-left: 20px;
+    position: relative;
+  }
+  .card li::before {
+    content: '›';
+    position: absolute;
+    left: 4px;
+    color: var(--accent-violet);
+    font-weight: 700;
+  }
+
+  /* Bento Grid */
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+  .bento .card.span-2 { grid-column: span 2; }
+  .bento .card.span-full { grid-column: 1 / -1; }
+
+  /* Tags */
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    margin-right: 6px;
+    margin-bottom: 6px;
+  }
+  .tag.violet { background: rgba(126, 58, 242, 0.15); color: #a78bfa; }
+  .tag.blue { background: rgba(76, 110, 245, 0.15); color: #4C6EF5; }
+  .tag.green { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+  .tag.pink { background: rgba(236, 72, 153, 0.15); color: #f472b6; }
+  .tag.orange { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+  .tag.dim { background: rgba(255,255,255,0.05); color: var(--text-muted); }
+
+  /* Phase Timeline */
+  .timeline { position: relative; padding-left: 40px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent-violet), var(--accent-blue), rgba(0,209,255,0.1));
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 32px;
+  }
+  .timeline-item::before {
+    content: attr(data-phase);
+    position: absolute;
+    left: -40px;
+    top: 2px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    border: 2px solid var(--accent-violet);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--accent-violet);
+    text-align: center;
+    line-height: 26px;
+  }
+  .timeline-item h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .timeline-item p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+  .timeline-item .file-list {
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .file-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 6px;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    font-family: 'SF Mono', 'Fira Code', monospace;
+  }
+
+  /* Color Swatches */
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .swatch {
+    border-radius: 14px;
+    padding: 20px 16px;
+    text-align: center;
+    border: 1px solid var(--border);
+    transition: transform 0.2s;
+  }
+  .swatch:hover { transform: scale(1.03); }
+  .swatch .color-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    margin: 0 auto 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  }
+  .swatch .label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+  .swatch .hex {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    font-family: 'SF Mono', 'Fira Code', monospace;
+  }
+
+  /* File Tree */
+  .file-tree {
+    font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+    font-size: 0.82rem;
+    line-height: 1.9;
+    color: var(--text-muted);
+    background: rgba(0,0,0,0.2);
+    border-radius: 14px;
+    padding: 24px;
+    border: 1px solid rgba(255,255,255,0.04);
+    overflow-x: auto;
+  }
+  .file-tree .folder { color: var(--accent-blue); font-weight: 600; }
+  .file-tree .file { color: var(--text-muted); }
+  .file-tree .comment { color: var(--text-dim); font-style: italic; }
+  .file-tree .highlight { color: var(--accent-violet); font-weight: 500; }
+
+  /* Data Flow Diagram */
+  .flow-diagram {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 32px 16px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.04);
+    margin: 20px 0;
+  }
+  .flow-box {
+    padding: 14px 20px;
+    border-radius: 12px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-align: center;
+    min-width: 120px;
+    border: 1px solid var(--border);
+  }
+  .flow-box.violet { background: rgba(126, 58, 242, 0.12); color: #a78bfa; border-color: rgba(126, 58, 242, 0.25); }
+  .flow-box.blue { background: rgba(76, 110, 245, 0.1); color: #4C6EF5; border-color: rgba(76, 110, 245, 0.2); }
+  .flow-box.green { background: rgba(16, 185, 129, 0.1); color: #34d399; border-color: rgba(16, 185, 129, 0.2); }
+  .flow-box.pink { background: rgba(236, 72, 153, 0.1); color: #f472b6; border-color: rgba(236, 72, 153, 0.2); }
+  .flow-arrow {
+    color: var(--text-dim);
+    font-size: 1.2rem;
+    font-weight: 300;
+  }
+
+  /* View Layout Preview */
+  .layout-preview {
+    display: grid;
+    gap: 8px;
+    margin: 20px 0;
+    padding: 24px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.04);
+  }
+  .layout-preview.dashboard {
+    grid-template-columns: 1fr 2fr 1fr;
+    grid-template-rows: auto auto auto auto;
+  }
+  .layout-cell {
+    padding: 16px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px dashed rgba(139, 92, 246, 0.2);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-align: center;
+    transition: all 0.2s;
+  }
+  .layout-cell:hover {
+    border-color: var(--accent-violet);
+    background: var(--bg-card-hover);
+    color: var(--text-primary);
+  }
+  .layout-cell.span-2 { grid-column: span 2; }
+  .layout-cell.span-full { grid-column: 1 / -1; }
+  .layout-cell.row-span-2 { grid-row: span 2; }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .header h1 { font-size: 1.8rem; }
+    .bento { grid-template-columns: 1fr; }
+    .bento .card.span-2 { grid-column: span 1; }
+    .layout-preview.dashboard { grid-template-columns: 1fr; }
+    .layout-cell.span-2 { grid-column: span 1; }
+    .flow-diagram { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Header -->
+  <header class="header">
+    <h1>Digital Aura Engine</h1>
+    <p>Architecture &amp; Workflow Map</p>
+    <span class="badge">Vite + React 19 + TypeScript + Tailwind v4</span>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <button class="nav-btn active" data-section="overview">Overview</button>
+    <button class="nav-btn" data-section="phases">Build Phases</button>
+    <button class="nav-btn" data-section="structure">File Structure</button>
+    <button class="nav-btn" data-section="dataflow">Data Flow</button>
+    <button class="nav-btn" data-section="views">Views &amp; Layout</button>
+    <button class="nav-btn" data-section="design">Design System</button>
+  </nav>
+
+  <!-- ========== OVERVIEW ========== -->
+  <div class="section active" id="overview">
+    <h2 class="section-title">
+      <span class="icon violet">&#x2728;</span>
+      Project Overview
+    </h2>
+
+    <div class="bento">
+      <div class="card span-2">
+        <h3>&#x1F3AE; What is the Digital Aura Engine?</h3>
+        <p>A gamified life-tracking platform where users log "Canon Events" (life moments), complete bounties (quests), earn XP, and level up their digital aura. Built with a "Deep Obsidian Bento" aesthetic — Apple-elegant, not crypto-startup.</p>
+        <div style="margin-top: 16px;">
+          <span class="tag violet">React 19</span>
+          <span class="tag blue">TypeScript</span>
+          <span class="tag green">Tailwind v4</span>
+          <span class="tag pink">Framer Motion</span>
+          <span class="tag orange">Lucide Icons</span>
+          <span class="tag dim">localStorage</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>&#x1F4CA; MVP Scope</h3>
+        <ul>
+          <li>6 views / pages</li>
+          <li>~50 component files</li>
+          <li>9 build phases</li>
+          <li>Mock auth system</li>
+          <li>Full localStorage persistence</li>
+          <li>XP &amp; leveling system</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>&#x1F512; Auth System</h3>
+        <p>Mock authentication with localStorage. Login/Signup screens with animated transitions. No real backend — passwords stored as plaintext (intentional for MVP).</p>
+        <div style="margin-top: 10px;">
+          <span class="tag dim">LoginView</span>
+          <span class="tag dim">SignupView</span>
+          <span class="tag dim">AuthContext</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>&#x1F3C6; XP &amp; Leveling</h3>
+        <p>Exponential scaling: <code style="color:var(--accent-blue);font-size:0.8rem;">1000 × 1.15^(level-1)</code> XP per level. Actions award XP: posting memories (+100), completing quests (200-500). Level-up triggers celebration animation.</p>
+      </div>
+
+      <div class="card">
+        <h3>&#x1F4DD; Core Features</h3>
+        <ul>
+          <li><strong>Dashboard HUD</strong> — Bento grid with stats, hero, XP ring</li>
+          <li><strong>Lore Vault</strong> — Canon Events feed (social posts)</li>
+          <li><strong>Bounty Board</strong> — Quest system with categories</li>
+          <li><strong>Entry Creation</strong> — Compose memories with emoji &amp; uploads</li>
+          <li><strong>Persona Forge</strong> — Dev tools for fake data generation</li>
+        </ul>
+      </div>
+
+      <div class="card span-full" style="border-color: rgba(76, 110, 245, 0.25);">
+        <h3>&#x1F9EA; Evaluation Protocol</h3>
+        <p>Each build phase includes <strong>two evaluations</strong> to catch issues early:</p>
+        <ul>
+          <li><strong style="color:#4C6EF5;">Mid-phase check</strong> — After ~50% of phase files are written: verify TypeScript compiles, imports resolve, components render in isolation</li>
+          <li><strong style="color:#7E3AF2;">End-phase check</strong> — After all phase files: run <code style="color:var(--accent-blue);font-size:0.8rem;">npm run dev</code>, verify no console errors, visual output correct, state flows work</li>
+        </ul>
+        <p style="margin-top: 8px;">That's <strong>18 evaluations</strong> across 9 phases — catching bugs at the seam, not at the end.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== BUILD PHASES ========== -->
+  <div class="section" id="phases">
+    <h2 class="section-title">
+      <span class="icon blue">&#x1F680;</span>
+      Build Phases
+    </h2>
+
+    <div class="timeline">
+      <div class="timeline-item" data-phase="0">
+        <h4>Phase 0 — Project Bootstrap</h4>
+        <p>Install missing dependencies, configure Tailwind v4 via Vite plugin, set up Inter font, delete boilerplate.</p>
+        <div class="file-list">
+          <span class="file-tag">vite.config.ts</span>
+          <span class="file-tag">index.html</span>
+          <span class="file-tag">src/index.css</span>
+        </div>
+      </div>
+
+      <div class="timeline-item" data-phase="1">
+        <h4>Phase 1 — Types &amp; Data Layer <span class="tag green" style="vertical-align:middle;">6 files</span></h4>
+        <p>TypeScript interfaces for all entities. localStorage wrapper. Domain-specific DataManager. Seed data. XP calculation engine.</p>
+        <div class="file-list">
+          <span class="file-tag">types/index.ts</span>
+          <span class="file-tag">lib/storage.ts</span>
+          <span class="file-tag">lib/data-manager.ts</span>
+          <span class="file-tag">lib/seed-data.ts</span>
+          <span class="file-tag">lib/xp.ts</span>
+          <span class="file-tag">lib/id.ts</span>
+        </div>
+      </div>
+
+      <div class="timeline-item" data-phase="2">
+        <h4>Phase 2 — Context &amp; Hooks <span class="tag green" style="vertical-align:middle;">5 files</span></h4>
+        <p>AuthContext (login/signup/logout) and AppContext (useReducer for all data mutations). Convenience hooks. localStorage sync via useEffect.</p>
+        <div class="file-list">
+          <span class="file-tag">context/AuthContext.tsx</span>
+          <span class="file-tag">context/AppContext.tsx</span>
+          <span class="file-tag">hooks/useAuth.ts</span>
+          <span class="file-tag">hooks/useApp.ts</span>
+          <span class="file-tag">hooks/useXP.ts</span>
+        </div>
+      </div>
+
+      <div class="timeline-item" data-phase="3">
+        <h4>Phase 3 — Primitive Components <span class="tag green" style="vertical-align:middle;">10 files</span></h4>
+        <p>Reusable atomic UI pieces: buttons, inputs, progress rings, icons, toasts, modals. Foundation for all higher-level components.</p>
+        <div class="file-list">
+          <span class="file-tag">RippleButton</span>
+          <span class="file-tag">ToggleSwitch</span>
+          <span class="file-tag">ProgressRing</span>
+          <span class="file-tag">NotificationBadge</span>
+          <span class="file-tag">GradientText</span>
+          <span class="file-tag">Icon</span>
+          <span class="file-tag">TextInput</span>
+          <span class="file-tag">Toast</span>
+          <span class="file-tag">Modal</span>
+        </div>
+      </div>
+
+      <div class="timeline-item" data-phase="4">
+        <h4>Phase 4 — Card Components <span class="tag green" style="vertical-align:middle;">12 files</span></h4>
+        <p>Data-driven card-level components. GlowCard with mouse-tracking border. TiltCard with 3D perspective. All domain-specific cards for stats, profile, hero, memory, quest, activity.</p>
+        <div class="file-list">
+          <span class="file-tag">GlowCard</span>
+          <span class="file-tag">TiltCard</span>
+          <span class="file-tag">StatsCard</span>
+          <span class="file-tag">ProfileCard</span>
+          <span class="file-tag">HeroCard</span>
+          <span class="file-tag">MemoryCard</span>
+          <span class="file-tag">QuestCard</span>
+          <span class="file-tag">LikeButton</span>
+          <span class="file-tag">ReplyBox</span>
+          <span class="file-tag">ActivityItem</span>
+          <span class="file-tag">MiniStats</span>
+        </div>
+      </div>
+
+      <div class="timeline-item" data-phase="5">
+        <h4>Phase 5 — Sections &amp; Modals <span class="tag green" style="vertical-align:middle;">5 files</span></h4>
+        <p>Composite sections: memory feed carousel, quest board, activity feed, compose section. Modal dialogs for creating memories and quests.</p>
+        <div class="file-list">
+          <span class="file-tag">MemoryFeed</span>
+          <span class="file-tag">QuestBoard</span>
+          <span class="file-tag">ActivityFeed</span>
+          <span class="file-tag">ComposeSection</span>
+          <span class="file-tag">CreateMemoryModal</span>
+          <span class="file-tag">CreateQuestModal</span>
+        </div>
+      </div>
+
+      <div class="timeline-item" data-phase="6">
+        <h4>Phase 6 — Layout <span class="tag green" style="vertical-align:middle;">3 files</span></h4>
+        <p>Application shell with sidebar navigation, top bar with notifications, and responsive breakpoints. Sidebar collapses to bottom tabs on mobile.</p>
+        <div class="file-list">
+          <span class="file-tag">AppShell</span>
+          <span class="file-tag">Sidebar</span>
+          <span class="file-tag">TopBar</span>
+        </div>
+      </div>
+
+      <div class="timeline-item" data-phase="7">
+        <h4>Phase 7 — Views <span class="tag green" style="vertical-align:middle;">6 files</span></h4>
+        <p>Full page compositions: Login, Signup, Dashboard (bento grid), Lore Vault (vertical feed), Bounty Board (quest grid), Persona Forge (dev tools).</p>
+        <div class="file-list">
+          <span class="file-tag">LoginView</span>
+          <span class="file-tag">SignupView</span>
+          <span class="file-tag">DashboardView</span>
+          <span class="file-tag">LoreVaultView</span>
+          <span class="file-tag">BountyBoardView</span>
+          <span class="file-tag">PersonaForgeView</span>
+        </div>
+      </div>
+
+      <div class="timeline-item" data-phase="8">
+        <h4>Phase 8 — App Root &amp; Router <span class="tag green" style="vertical-align:middle;">1 file</span></h4>
+        <p>Provider tree: AuthProvider → AppProvider → AppRouter. State-based view switching via useState&lt;ViewName&gt;. No React Router dependency.</p>
+        <div class="file-list">
+          <span class="file-tag">App.tsx</span>
+        </div>
+      </div>
+
+      <div class="timeline-item" data-phase="9">
+        <h4>Phase 9 — Animation &amp; Polish</h4>
+        <p>Framer Motion page transitions, staggered list animations, floating "+XP" popups, level-up celebration, skeleton loading states, responsive tuning.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== FILE STRUCTURE ========== -->
+  <div class="section" id="structure">
+    <h2 class="section-title">
+      <span class="icon green">&#x1F4C1;</span>
+      File Structure
+    </h2>
+
+    <div class="card span-full">
+      <pre class="file-tree"><span class="folder">src/</span>
+├── <span class="highlight">App.tsx</span>                        <span class="comment">← Root component + view router</span>
+├── <span class="file">main.tsx</span>                       <span class="comment">← React entry point</span>
+├── <span class="file">index.css</span>                      <span class="comment">← Tailwind + design tokens + keyframes</span>
+│
+├── <span class="folder">types/</span>
+│   └── <span class="highlight">index.ts</span>                   <span class="comment">← User, Memory, Quest, Activity, ViewName, etc.</span>
+│
+├── <span class="folder">lib/</span>
+│   ├── <span class="file">storage.ts</span>                 <span class="comment">← Generic localStorage get/set/remove</span>
+│   ├── <span class="highlight">data-manager.ts</span>            <span class="comment">← Domain CRUD (AURA_USERS, AURA_MEMORIES, ...)</span>
+│   ├── <span class="file">seed-data.ts</span>               <span class="comment">← Default user, memories, quests</span>
+│   ├── <span class="file">xp.ts</span>                      <span class="comment">← XP formula + addXP with level-up</span>
+│   └── <span class="file">id.ts</span>                      <span class="comment">← crypto.randomUUID() wrapper</span>
+│
+├── <span class="folder">context/</span>
+│   ├── <span class="highlight">AuthContext.tsx</span>             <span class="comment">← login / signup / logout</span>
+│   └── <span class="highlight">AppContext.tsx</span>              <span class="comment">← useReducer: all data mutations + persistence</span>
+│
+├── <span class="folder">hooks/</span>
+│   ├── <span class="file">useAuth.ts</span>                 <span class="comment">← useContext(AuthContext) wrapper</span>
+│   ├── <span class="file">useApp.ts</span>                  <span class="comment">← useContext(AppContext) wrapper</span>
+│   └── <span class="file">useXP.ts</span>                   <span class="comment">← XP award + toast trigger</span>
+│
+├── <span class="folder">components/</span>
+│   ├── <span class="folder">primitives/</span>
+│   │   ├── <span class="file">RippleButton.tsx</span>       <span class="comment">← Click ripple effect button</span>
+│   │   ├── <span class="file">ToggleSwitch.tsx</span>       <span class="comment">← iOS-style toggle</span>
+│   │   ├── <span class="file">ProgressRing.tsx</span>       <span class="comment">← Circular SVG progress</span>
+│   │   ├── <span class="file">NotificationBadge.tsx</span>  <span class="comment">← Bouncing count badge</span>
+│   │   ├── <span class="file">GradientText.tsx</span>       <span class="comment">← Animated gradient text</span>
+│   │   ├── <span class="file">Icon.tsx</span>               <span class="comment">← Dynamic Lucide icon resolver</span>
+│   │   ├── <span class="file">TextInput.tsx</span>          <span class="comment">← Character-counted input</span>
+│   │   ├── <span class="file">Toast.tsx</span>              <span class="comment">← Slide-in notification</span>
+│   │   ├── <span class="file">Modal.tsx</span>              <span class="comment">← Portal overlay dialog</span>
+│   │   └── <span class="file">index.ts</span>               <span class="comment">← Barrel export</span>
+│   │
+│   ├── <span class="folder">cards/</span>
+│   │   ├── <span class="highlight">GlowCard.tsx</span>          <span class="comment">← Mouse-tracking border glow</span>
+│   │   ├── <span class="highlight">TiltCard.tsx</span>          <span class="comment">← 3D perspective tilt</span>
+│   │   ├── <span class="file">StatsCard.tsx</span>         <span class="comment">← Canon Events count + ring</span>
+│   │   ├── <span class="file">ProfileCard.tsx</span>       <span class="comment">← Avatar + username + status</span>
+│   │   ├── <span class="highlight">HeroCard.tsx</span>          <span class="comment">← Aura Core blob + XP bar</span>
+│   │   ├── <span class="file">MemoryCard.tsx</span>        <span class="comment">← Social post card</span>
+│   │   ├── <span class="file">QuestCard.tsx</span>         <span class="comment">← Quest item with completion</span>
+│   │   ├── <span class="file">ActivityItem.tsx</span>      <span class="comment">← Feed activity entry</span>
+│   │   ├── <span class="file">LikeButton.tsx</span>        <span class="comment">← Heart with burst animation</span>
+│   │   ├── <span class="file">ReplyBox.tsx</span>          <span class="comment">← Text + emoji reply composer</span>
+│   │   ├── <span class="file">MiniStats.tsx</span>         <span class="comment">← Streak / Points / Badges</span>
+│   │   └── <span class="file">index.ts</span>              <span class="comment">← Barrel export</span>
+│   │
+│   ├── <span class="folder">sections/</span>
+│   │   ├── <span class="file">MemoryFeed.tsx</span>        <span class="comment">← Horizontal scrolling carousel</span>
+│   │   ├── <span class="file">QuestBoard.tsx</span>        <span class="comment">← Quest list with badge</span>
+│   │   ├── <span class="file">ActivityFeed.tsx</span>      <span class="comment">← Staggered activity stream</span>
+│   │   └── <span class="file">ComposeSection.tsx</span>    <span class="comment">← Memory composer + upload</span>
+│   │
+│   ├── <span class="folder">modals/</span>
+│   │   ├── <span class="file">CreateMemoryModal.tsx</span> <span class="comment">← Full memory creation dialog</span>
+│   │   └── <span class="file">CreateQuestModal.tsx</span>  <span class="comment">← Custom quest creation</span>
+│   │
+│   └── <span class="folder">layout/</span>
+│       ├── <span class="highlight">AppShell.tsx</span>          <span class="comment">← Sidebar + content wrapper</span>
+│       ├── <span class="file">Sidebar.tsx</span>           <span class="comment">← Icon navigation (vertical/bottom)</span>
+│       └── <span class="file">TopBar.tsx</span>            <span class="comment">← Title + notifications + avatar</span>
+│
+└── <span class="folder">views/</span>
+    ├── <span class="file">LoginView.tsx</span>              <span class="comment">← Auth: login form</span>
+    ├── <span class="file">SignupView.tsx</span>             <span class="comment">← Auth: signup + avatar picker</span>
+    ├── <span class="highlight">DashboardView.tsx</span>         <span class="comment">← Bento grid HUD</span>
+    ├── <span class="file">LoreVaultView.tsx</span>          <span class="comment">← Vertical memory feed</span>
+    ├── <span class="file">BountyBoardView.tsx</span>        <span class="comment">← Quest grid + categories</span>
+    └── <span class="file">PersonaForgeView.tsx</span>       <span class="comment">← Dev tools + data inspector</span></pre>
+    </div>
+  </div>
+
+  <!-- ========== DATA FLOW ========== -->
+  <div class="section" id="dataflow">
+    <h2 class="section-title">
+      <span class="icon pink">&#x1F504;</span>
+      Data Flow
+    </h2>
+
+    <div class="card">
+      <h3>&#x1F5C3;&#xFE0F; State Architecture</h3>
+      <p>Two React Contexts manage all state. Every mutation goes through dispatched actions in a reducer, which persists to localStorage after each change.</p>
+    </div>
+
+    <div class="flow-diagram">
+      <div class="flow-box violet">User Action<br><small style="font-weight:400;color:var(--text-muted)">click / submit</small></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-box blue">dispatch(action)<br><small style="font-weight:400;color:var(--text-muted)">AppContext</small></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-box green">Reducer<br><small style="font-weight:400;color:var(--text-muted)">immutable update</small></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-box pink">useEffect<br><small style="font-weight:400;color:var(--text-muted)">persist to localStorage</small></div>
+    </div>
+
+    <div class="bento">
+      <div class="card">
+        <h3>&#x1F510; AuthContext</h3>
+        <p>Manages authentication state separately from app data.</p>
+        <ul>
+          <li><strong>State:</strong> isAuthenticated, currentUserId</li>
+          <li><strong>Actions:</strong> LOGIN, SIGNUP, LOGOUT</li>
+          <li><strong>Storage Key:</strong> <code style="color:var(--accent-blue);font-size:0.8rem;">AURA_AUTH</code></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>&#x1F4BE; AppContext</h3>
+        <p>Central state for all domain data. Single useReducer with action types:</p>
+        <ul>
+          <li><strong>SET_USER</strong> — Update current user profile</li>
+          <li><strong>ADD_MEMORY</strong> — Create new canon event</li>
+          <li><strong>LIKE_MEMORY</strong> — Toggle like on memory</li>
+          <li><strong>ADD_REPLY</strong> — Reply to a memory</li>
+          <li><strong>TOGGLE_QUEST</strong> — Complete/uncomplete quest</li>
+          <li><strong>ADD_QUEST</strong> — Create new bounty</li>
+          <li><strong>ADD_XP</strong> — Award XP with level-up check</li>
+          <li><strong>ADD_ACTIVITY</strong> — Log activity event</li>
+          <li><strong>ADD_USER</strong> — Persona Forge: add fake user</li>
+          <li><strong>GENERATE_FAKE_DATA</strong> — Bulk fake data</li>
+          <li><strong>RESET_DATA</strong> — Clear &amp; re-seed</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>&#x1F4E6; localStorage Keys</h3>
+        <ul>
+          <li><code style="color:var(--accent-blue);font-size:0.8rem;">AURA_AUTH</code> — AuthState</li>
+          <li><code style="color:var(--accent-blue);font-size:0.8rem;">AURA_USERS</code> — User[]</li>
+          <li><code style="color:var(--accent-blue);font-size:0.8rem;">AURA_MEMORIES</code> — Memory[]</li>
+          <li><code style="color:var(--accent-blue);font-size:0.8rem;">AURA_QUESTS</code> — Quest[]</li>
+          <li><code style="color:var(--accent-blue);font-size:0.8rem;">AURA_ACTIVITIES</code> — Activity[]</li>
+        </ul>
+        <p style="margin-top:12px;">On first load, <code style="color:var(--accent-violet);font-size:0.8rem;">initializeIfEmpty()</code> seeds default data from <code style="font-size:0.8rem;">seed-data.ts</code>.</p>
+      </div>
+
+      <div class="card">
+        <h3>&#x1F4CA; Type Definitions</h3>
+        <ul>
+          <li><strong>User</strong> — id, username, displayName, avatar, level, xp, xpToNextLevel, streak, points, badges[], createdAt</li>
+          <li><strong>Memory</strong> — id, authorId, emoji, text, likes, likedBy[], replies[], tags[], createdAt, xpAwarded</li>
+          <li><strong>Quest</strong> — id, title, description, xpReward, icon, completed, completedAt, category (daily/weekly/epic)</li>
+          <li><strong>Activity</strong> — id, userId, action, targetId, avatar, createdAt</li>
+          <li><strong>Reply</strong> — id, authorId, type (text/gif), content, createdAt</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== VIEWS & LAYOUT ========== -->
+  <div class="section" id="views">
+    <h2 class="section-title">
+      <span class="icon orange">&#x1F5BC;&#xFE0F;</span>
+      Views &amp; Layout
+    </h2>
+
+    <div class="card">
+      <h3>&#x1F3E0; Dashboard — Bento Grid Layout</h3>
+      <p>The main HUD after login. 4-column bento grid with responsive collapse.</p>
+    </div>
+
+    <div class="layout-preview dashboard">
+      <div class="layout-cell">StatsCard<br><small>Canon Events + Ring</small></div>
+      <div class="layout-cell span-2">HeroCard<br><small>Aura Core + Level + XP Bar</small></div>
+      <div class="layout-cell">ProfileCard<br><small>Avatar + Username</small></div>
+      <div class="layout-cell span-2">ComposeSection<br><small>Memory Composer + Upload</small></div>
+      <div class="layout-cell row-span-2">QuestBoard<br><small>Active Bounties</small></div>
+      <div class="layout-cell">ActivityFeed<br><small>Recent Activity</small></div>
+      <div class="layout-cell">MiniStats<br><small>Streak / Points / Badges</small></div>
+      <div class="layout-cell span-full">MemoryFeed (Horizontal Carousel)<br><small>Scrollable Canon Events</small></div>
+    </div>
+
+    <div class="bento">
+      <div class="card">
+        <h3>&#x1F512; Login / Signup</h3>
+        <p>Full-screen centered GlowCard on dark background. Animated aura blob decoration. "Enter the Aura" / "Forge Your Aura" CTAs. Emoji avatar picker on signup.</p>
+      </div>
+
+      <div class="card">
+        <h3>&#x1F4DC; Lore Vault</h3>
+        <p>Full-page vertical feed of Canon Events. Filter tabs: All, My Events, Liked. "New Canon Event" button opens CreateMemoryModal. Cards are full-width (vs. dashboard's compact carousel).</p>
+      </div>
+
+      <div class="card">
+        <h3>&#x1F3AF; Bounty Board</h3>
+        <p>Full-page quest management. Category tabs: Daily, Weekly, Epic, Completed. Grid of quest cards with icons, descriptions, XP rewards. "Post Bounty" creates custom quests. Progress summary with ProgressRing.</p>
+      </div>
+
+      <div class="card">
+        <h3>&#x1F9EA; Persona Forge</h3>
+        <p>Dev tools panel. Generate random users, memories, quests. Slider controls for quantity. "Reset All Data" with confirmation. Collapsible JSON inspector for each data collection. Export/Import functionality.</p>
+      </div>
+
+      <div class="card">
+        <h3>&#x1F5C2;&#xFE0F; App Shell</h3>
+        <p>Persistent layout wrapper for authenticated views. Left sidebar with icon navigation (Dashboard, Lore Vault, Bounty Board, Persona Forge). Top bar with gradient title, notification bell, user avatar. Sidebar → bottom tab bar on mobile.</p>
+      </div>
+
+      <div class="card">
+        <h3>&#x1F4F1; Responsive Breakpoints</h3>
+        <ul>
+          <li><strong>375px</strong> — Mobile: 1-col grid, bottom tabs</li>
+          <li><strong>768px</strong> — Tablet: 2-col grid, collapsed sidebar</li>
+          <li><strong>1280px</strong> — Desktop: 4-col bento, full sidebar</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== DESIGN SYSTEM ========== -->
+  <div class="section" id="design">
+    <h2 class="section-title">
+      <span class="icon violet">&#x1F3A8;</span>
+      Design System — Deep Obsidian Bento
+    </h2>
+
+    <div class="card">
+      <h3>Color Palette</h3>
+      <div class="swatch-grid">
+        <div class="swatch" style="background:#0B0C15;">
+          <div class="color-circle" style="background:#0B0C15; border:1px solid rgba(255,255,255,0.1);"></div>
+          <div class="label">Page Background</div>
+          <div class="hex">#0B0C15</div>
+        </div>
+        <div class="swatch" style="background:#13141F;">
+          <div class="color-circle" style="background:#13141F; border:1px solid rgba(255,255,255,0.1);"></div>
+          <div class="label">Card Background</div>
+          <div class="hex">#13141F</div>
+        </div>
+        <div class="swatch" style="background:#1a1b2e;">
+          <div class="color-circle" style="background:#1a1b2e;"></div>
+          <div class="label">Card Hover</div>
+          <div class="hex">#1a1b2e</div>
+        </div>
+        <div class="swatch" style="background:var(--bg-card);">
+          <div class="color-circle" style="background:#4C6EF5;"></div>
+          <div class="label">Aura Blue</div>
+          <div class="hex">#4C6EF5</div>
+        </div>
+        <div class="swatch" style="background:var(--bg-card);">
+          <div class="color-circle" style="background:#7E3AF2;"></div>
+          <div class="label">Aura Violet</div>
+          <div class="hex">#7E3AF2</div>
+        </div>
+        <div class="swatch" style="background:var(--bg-card);">
+          <div class="color-circle" style="background:#8F90A6;"></div>
+          <div class="label">Muted Text</div>
+          <div class="hex">#8F90A6</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bento">
+      <div class="card">
+        <h3>&#x1F524; Typography</h3>
+        <ul>
+          <li><strong>Font:</strong> Inter (Google Fonts)</li>
+          <li><strong>Weights:</strong> 300, 400, 500, 600, 700, 800</li>
+          <li><strong>Headings:</strong> 700-800 weight, tight tracking</li>
+          <li><strong>Body:</strong> 400 weight, 1.6 line height</li>
+          <li><strong>Labels:</strong> 500-600 weight, uppercase, 0.05em spacing</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>&#x1F4D0; Spacing &amp; Radius</h3>
+        <ul>
+          <li><strong>Card padding:</strong> 24-28px</li>
+          <li><strong>Card radius:</strong> rounded-2xl (16px) / rounded-3xl (24px)</li>
+          <li><strong>Button radius:</strong> rounded-xl (12px)</li>
+          <li><strong>Grid gap:</strong> 20px</li>
+          <li><strong>Scrollbar:</strong> 6px width, violet thumb</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>&#x2728; Effects &amp; Animations</h3>
+        <ul>
+          <li><strong>Card lift:</strong> translateY(-8px) + shadow on hover</li>
+          <li><strong>Border glow:</strong> Radial gradient follows mouse</li>
+          <li><strong>3D tilt:</strong> perspective(1000px) rotateX/Y</li>
+          <li><strong>Liquid Glass:</strong> 30% black tint + blur(24px) + saturate(1.4)</li>
+          <li><strong>Framer Motion:</strong> Page transitions, stagger, springs</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>&#x1F3AC; CSS Keyframes</h3>
+        <ul>
+          <li><strong>glow</strong> — 2s pulsing violet glow</li>
+          <li><strong>float</strong> — 6s vertical floating</li>
+          <li><strong>shimmer</strong> — 2s gradient sweep</li>
+          <li><strong>morph</strong> — 8s blob shape morphing</li>
+          <li><strong>breathe</strong> — 3s breathing glow</li>
+          <li><strong>gradient-shift</strong> — 4s text gradient rotation</li>
+          <li><strong>aura-pulse</strong> — 3s concentric pulses</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="border-color: rgba(76, 110, 245, 0.25);">
+      <h3>&#x1F4A7; Liquid Glass Effect</h3>
+      <p>Replaces standard glassmorphism. Cards use a <strong>30% black tint</strong> for readability — no milky white fog.</p>
+      <div style="margin-top: 16px; padding: 24px; border-radius: 16px; background: rgba(0,0,0,0.30); backdrop-filter: blur(24px) saturate(1.4); border: 1px solid rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);">
+        <p style="color: var(--text-primary); font-weight: 500; margin-bottom: 8px;">Live Preview</p>
+        <code style="font-size: 0.75rem; color: var(--text-muted); display: block; line-height: 1.8;">
+          background: rgba(0, 0, 0, 0.30)<br>
+          backdrop-filter: blur(24px) saturate(1.4)<br>
+          border: 1px solid rgba(255, 255, 255, 0.08)<br>
+          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06)
+        </code>
+      </div>
+    </div>
+
+    <div class="card" style="text-align:center; padding:40px;">
+      <p style="font-size:1.1rem; font-weight:600; margin-bottom:8px;">Apple-elegant. Not crypto-startup.</p>
+      <p style="color:var(--text-muted);">Clean spacing, liquid glass cards, confident typography, deliberate whitespace.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Tab Navigation
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      btn.classList.add('active');
+      const target = document.getElementById(btn.dataset.section);
+      if (target) target.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>

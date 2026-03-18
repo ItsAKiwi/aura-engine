@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+/* === Base Styles === */
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: #0B0C15;
+  color: white;
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* === Scrollbar === */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #13141F; }
+::-webkit-scrollbar-thumb { background: #7E3AF2; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #6d2de0; }
+
+/* === Keyframe Animations === */
+@keyframes ripple {
+  to { transform: scale(4); opacity: 0; }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.15); opacity: 0.3; }
+}
+
+@keyframes morph {
+  0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  25% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+  50% { border-radius: 50% 60% 30% 60% / 30% 60% 70% 40%; }
+  75% { border-radius: 60% 30% 60% 40% / 60% 40% 30% 70%; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); opacity: 0.6; }
+  50% { transform: translateY(-12px); opacity: 1; }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(126, 58, 242, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(126, 58, 242, 0.6); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
