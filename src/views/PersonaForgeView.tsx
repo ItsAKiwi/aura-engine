@@ -3,7 +3,7 @@ import { useApp } from '../hooks/useApp';
 import { RippleButton } from '../components/primitives';
 import { generateId } from '../lib/id';
 import { xpForLevel } from '../lib/xp';
-import type { User, Memory, Quest } from '../types';
+import type { User, Quest } from '../types';
 
 const randomNames = ['@ShadowPulse', '@NeonFlux', '@VoidEcho', '@StarForge', '@CyberNova', '@GhostArc', '@PhantomEdge', '@QuantumDrift'];
 const randomAvatars = ['🌙', '🖤', '🔥', '💜', '⚡', '🌊', '🎭', '🦋'];
